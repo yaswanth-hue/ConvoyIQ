@@ -4,7 +4,10 @@ import { parsePhoton } from '../utils/places.js';
 // data, free and keyless. (Nominatim's usage policy forbids autocomplete, so it is not used here.)
 // The public instance is fair-use only: set VITE_GEOCODE_URL to a self-hosted Photon or a paid provider
 // with the same response shape for heavy use.
-const BASE = import.meta.env.VITE_GEOCODE_URL || 'https://photon.komoot.io/api';
+// When VITE_API_URL is set (deployed), search goes through our own backend proxy to avoid CORS/blocking.
+const API = import.meta.env.VITE_API_URL;
+const BASE = import.meta.env.VITE_GEOCODE_URL
+  || (API ? `${API.replace(/\/$/, '')}/api/geocode` : 'https://photon.komoot.io/api');
 
 // Optional default bias for results, e.g. VITE_SEARCH_BIAS=17.385,78.4867 (lat,lng)
 const envBias = (() => {
