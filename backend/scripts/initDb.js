@@ -9,6 +9,7 @@ const schema = fs.readFileSync(path.join(dir, '..', 'database', 'schema.sql'), '
 
 const conn = await mysql.createConnection({
   host: env.db.host, port: env.db.port, user: env.db.user, password: env.db.password, multipleStatements: true,
+  ssl: process.env.DB_SSL === 'true' ? { minVersion: 'TLSv1.2', rejectUnauthorized: true } : undefined,
 });
 await conn.query(`CREATE DATABASE IF NOT EXISTS \`${env.db.name}\``);
 await conn.query(`USE \`${env.db.name}\``);
