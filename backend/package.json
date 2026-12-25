@@ -8,10 +8,11 @@
     "dev": "node --watch src/server.js",
     "db:init": "node scripts/initDb.js",
     "sim": "node scripts/simulate.js",
-    "test": "npm run test:unit && npm run test:rest",
+    "test": "npm run test:unit && npm run test:rest && npm run test:preview",
     "test:unit": "node tests/unit/engine.test.js && node tests/unit/planner.test.js",
     "test:integration": "node tests/integration/realtime.test.js",
     "test:rest": "node tests/integration/rest.test.js",
+    "test:preview": "node tests/integration/preview.test.js",
     "test:sim": "node tests/integration/simulator.test.js"
   },
   "dependencies": {

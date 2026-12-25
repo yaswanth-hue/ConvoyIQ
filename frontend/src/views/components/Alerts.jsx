@@ -40,7 +40,7 @@ export default function Alerts({ events, primary }) {
       {!rows.length && <div className="muted small">Nothing yet. Events appear here as the convoy moves.</div>}
       <ul className="alerts">
         {rows.map(({ e, i, v }) => (
-          <li key={`${e.ts}-${i}`} className={v.level}>
+          <li key={`${e.ts}-${i}`} className={`${v.level} ${e.type}`}>
             <span className="time">{new Date(e.ts).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' })}</span>
             {v.text}
           </li>

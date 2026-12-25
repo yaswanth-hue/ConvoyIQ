@@ -8,7 +8,7 @@
     "dev:https": "HTTPS=1 vite",
     "build": "vite build",
     "preview": "vite preview",
-    "test": "node tests/voice.test.js && node tests/nav.test.js && node tests/render.check.mjs"
+    "test": "node tests/voice.test.js && node tests/nav.test.js && node tests/validate.test.js && node tests/render.check.mjs"
   },
   "dependencies": {
     "maplibre-gl": "^4.7.1",

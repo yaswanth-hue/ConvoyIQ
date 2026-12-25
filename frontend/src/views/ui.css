@@ -1,0 +1,329 @@
+/* ConvoyIQ design tokens and shared controls ("Midnight Expedition"). Classes are prefixed cq- so they never collide with the older styles.css. */
+:root {
+    --c-bg: #091519;
+    --c-night: #112024;
+    --c-surface: #16292e;
+    --c-raised: #1d353b;
+    --c-line: rgba(220, 200, 170, 0.14);
+    --c-text: #f2eadc;
+    --c-muted: #9db0ad;
+    --c-sand: #dcc8aa;
+    --c-sage: #628280;
+    --c-accent: #cd6e30;
+    --c-accent-hi: #e0813f;
+    --c-on-accent: #0f1c20;
+    --c-ok: #4fb99f;
+    --c-warn: #f2c14e;
+    --c-bad: #f06464;
+    /* status colours stay separate from the brand orange */
+    --r-md: 14px;
+    --r-lg: 20px;
+    --dur-1: 150ms;
+    --dur-2: 250ms;
+    --dur-3: 420ms;
+    --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+    --font: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+
+html.cq-dark body {
+    background: var(--c-bg);
+}
+
+/* fields */
+.cq-field {
+    display: grid;
+    gap: 6px;
+    margin-bottom: 14px;
+}
+
+.cq-label {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--c-sand);
+    letter-spacing: 0.01em;
+}
+
+.cq-input-wrap {
+    position: relative;
+}
+
+.cq-input {
+    width: 100%;
+    height: 48px;
+    padding: 0 14px;
+    border-radius: var(--r-md);
+    border: 1px solid var(--c-line);
+    background: var(--c-surface);
+    color: var(--c-text);
+    font: inherit;
+    font-size: 16px;
+    /* 16px stops iOS zooming into the field */
+    transition: border-color var(--dur-1), box-shadow var(--dur-1), background var(--dur-1);
+}
+
+.cq-input::placeholder {
+    color: #6f8582;
+}
+
+.cq-input:hover {
+    border-color: rgba(220, 200, 170, 0.3);
+}
+
+.cq-input:focus {
+    outline: none;
+    border-color: var(--c-accent);
+    background: var(--c-raised);
+    box-shadow: 0 0 0 4px rgba(205, 110, 48, 0.22);
+}
+
+.cq-input[aria-invalid='true'] {
+    border-color: var(--c-bad);
+}
+
+.cq-input[aria-invalid='true']:focus {
+    box-shadow: 0 0 0 4px rgba(240, 100, 100, 0.2);
+}
+
+.cq-has-toggle .cq-input {
+    padding-right: 52px;
+}
+
+.cq-toggle {
+    position: absolute;
+    right: 4px;
+    top: 4px;
+    width: 44px;
+    height: 40px;
+    display: grid;
+    place-items: center;
+    border: 0;
+    border-radius: 10px;
+    background: transparent;
+    color: var(--c-muted);
+    cursor: pointer;
+    padding: 0;
+    transition: color var(--dur-1), background var(--dur-1);
+}
+
+.cq-toggle:hover {
+    color: var(--c-text);
+    background: rgba(220, 200, 170, 0.08);
+}
+
+.cq-msg {
+    font-size: 13px;
+    color: var(--c-muted);
+    animation: cq-fade var(--dur-2) var(--ease);
+}
+
+.cq-msg.err {
+    color: #ff9a9a;
+}
+
+/* buttons */
+.cq-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    height: 50px;
+    padding: 0 22px;
+    border: 0;
+    border-radius: var(--r-md);
+    font: inherit;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform var(--dur-1) var(--ease), box-shadow var(--dur-2), opacity var(--dur-1), background var(--dur-1);
+}
+
+.cq-btn>span {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* icon and label share one centred row */
+.cq-btn-block {
+    width: 100%;
+}
+
+.cq-btn-primary {
+    background: linear-gradient(180deg, var(--c-accent-hi), var(--c-accent));
+    color: var(--c-on-accent);
+    box-shadow: 0 10px 26px -12px rgba(224, 129, 63, 0.9);
+}
+
+.cq-btn-primary:hover:not(:disabled) {
+    box-shadow: 0 12px 30px -10px rgba(224, 129, 63, 1);
+    transform: translateY(-1px);
+}
+
+.cq-btn-ghost {
+    background: transparent;
+    color: var(--c-text);
+    border: 1px solid var(--c-line);
+}
+
+.cq-btn-ghost:hover:not(:disabled) {
+    background: rgba(220, 200, 170, 0.08);
+}
+
+.cq-btn:active:not(:disabled) {
+    transform: scale(0.98);
+}
+
+.cq-btn:disabled {
+    opacity: 0.65;
+    cursor: progress;
+}
+
+.cq-btn:focus-visible,
+.cq-toggle:focus-visible,
+.cq-link:focus-visible {
+    outline: 2px solid var(--c-sand);
+    outline-offset: 3px;
+}
+
+.cq-spin {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    border: 2.5px solid rgba(15, 28, 32, 0.25);
+    border-top-color: var(--c-on-accent);
+    animation: cq-spin 0.7s linear infinite;
+}
+
+.cq-link {
+    color: var(--c-sand);
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    text-decoration-color: rgba(220, 200, 170, 0.4);
+    transition: color var(--dur-1);
+}
+
+.cq-link:hover {
+    color: var(--c-accent-hi);
+}
+
+/* inline error banner and password meter */
+.cq-alert {
+    padding: 12px 14px;
+    margin-bottom: 14px;
+    border-radius: var(--r-md);
+    font-size: 14px;
+    color: #ffd5d5;
+    background: rgba(240, 100, 100, 0.12);
+    border: 1px solid rgba(240, 100, 100, 0.35);
+    animation: cq-shake 0.4s var(--ease);
+}
+
+.cq-meter {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: -4px 0 16px;
+    font-size: 12px;
+    color: var(--c-muted);
+}
+
+.cq-meter div {
+    display: flex;
+    gap: 4px;
+    flex: 1;
+}
+
+.cq-meter span {
+    height: 4px;
+    flex: 1;
+    border-radius: 4px;
+    background: rgba(220, 200, 170, 0.14);
+    transition: background var(--dur-2);
+}
+
+.cq-meter.lvl-1 span.on {
+    background: var(--c-bad);
+}
+
+.cq-meter.lvl-2 span.on {
+    background: var(--c-warn);
+}
+
+.cq-meter.lvl-3 span.on,
+.cq-meter.lvl-4 span.on {
+    background: var(--c-ok);
+}
+
+/* motion */
+@keyframes cq-rise {
+    from {
+        opacity: 0;
+        transform: translateY(14px);
+    }
+
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+@keyframes cq-fade {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes cq-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes cq-shake {
+
+    20%,
+    60% {
+        transform: translateX(-5px);
+    }
+
+    40%,
+    80% {
+        transform: translateX(5px);
+    }
+}
+
+.cq-rise {
+    animation: cq-rise var(--dur-3) var(--ease) both;
+    animation-delay: calc(var(--i, 0) * 70ms);
+}
+
+::view-transition-old(root) {
+    animation: cq-fade 160ms var(--ease) reverse both;
+}
+
+::view-transition-new(root) {
+    animation: cq-fade 260ms var(--ease) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-delay: 0ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+
+    ::view-transition-group(*),
+    ::view-transition-old(*),
+    ::view-transition-new(*) {
+        animation: none !important;
+    }
+}

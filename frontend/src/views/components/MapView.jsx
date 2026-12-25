@@ -16,7 +16,7 @@ const STYLE = {
       attribution: '© OpenStreetMap contributors',
     },
   },
-  layers: [{ id: 'osm', type: 'raster', source: 'osm' }],
+  layers: [{ id: 'osm', type: 'raster', source: 'osm', paint: { 'raster-saturation': -0.6, 'raster-brightness-max': 0.65 } }],
 };
 const EMPTY = { type: 'FeatureCollection', features: [] };
 

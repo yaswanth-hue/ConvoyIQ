@@ -1,0 +1,215 @@
+/* Login and Signup layout. Mobile first: one column; the brand panel appears from 900px. */
+.cq-shell {
+    min-height: 100dvh;
+    display: grid;
+    grid-template-columns: 1fr;
+    color: var(--c-text);
+    font-family: var(--font);
+    background: radial-gradient(800px 460px at 90% -8%, rgba(205, 110, 48, 0.2), transparent 60%), radial-gradient(640px 460px at -10% 108%, rgba(98, 130, 128, 0.25), transparent 60%), var(--c-bg);
+    padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+}
+
+.cq-main {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    width: 100%;
+    max-width: 460px;
+    margin: 0 auto;
+    padding: 24px 18px 32px;
+}
+
+.cq-compact {
+    margin-bottom: 22px;
+}
+
+.cq-logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 22px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+}
+
+.cq-logo b {
+    color: var(--c-accent-hi);
+    font-weight: 800;
+}
+
+.cq-card {
+    padding: 26px 20px 20px;
+    border-radius: var(--r-lg);
+    border: 1px solid var(--c-line);
+    background: linear-gradient(180deg, rgba(29, 53, 59, 0.78), rgba(22, 41, 46, 0.78));
+    backdrop-filter: blur(12px);
+    box-shadow: 0 30px 60px -34px #000;
+}
+
+.cq-title {
+    margin: 0 0 6px;
+    font-size: 26px;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+}
+
+.cq-sub {
+    margin: 0 0 22px;
+    color: var(--c-muted);
+    font-size: 15px;
+}
+
+.cq-foot {
+    margin: 20px 0 0;
+    text-align: center;
+    color: var(--c-muted);
+    font-size: 15px;
+}
+
+.cq-brand {
+    display: none;
+}
+
+.cq-brand h2 {
+    margin: 28px 0 0;
+    max-width: 14ch;
+    font-size: clamp(30px, 3.4vw, 46px);
+    line-height: 1.08;
+    letter-spacing: -0.025em;
+}
+
+.cq-brand p {
+    margin: 0;
+    max-width: 40ch;
+    color: var(--c-muted);
+    font-size: 17px;
+    line-height: 1.5;
+}
+
+.cq-feats {
+    list-style: none;
+    margin: 6px 0 0;
+    padding: 0;
+    display: grid;
+    gap: 12px;
+    color: var(--c-sand);
+    font-size: 15px;
+}
+
+.cq-feats li {
+    padding-left: 26px;
+    position: relative;
+}
+
+.cq-feats li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.35em;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--c-accent);
+    box-shadow: 0 0 0 4px rgba(205, 110, 48, 0.2);
+}
+
+.cq-art {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    width: 100%;
+    height: 52%;
+    pointer-events: none;
+}
+
+.cq-ridge.a {
+    fill: #14282d;
+}
+
+.cq-ridge.b {
+    fill: #0f2024;
+}
+
+.cq-route {
+    fill: none;
+    stroke: var(--c-sand);
+    stroke-opacity: 0.7;
+    stroke-width: 3;
+    stroke-linecap: round;
+    stroke-dasharray: 2 12;
+    animation: cq-march 1.6s linear infinite;
+}
+
+.cq-dot .ring {
+    fill: none;
+    stroke: var(--c-sand);
+    stroke-opacity: 0.6;
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: cq-pulse 2.4s var(--ease) infinite;
+    animation-delay: var(--d);
+}
+
+@keyframes cq-march {
+    to {
+        stroke-dashoffset: -28;
+    }
+}
+
+@keyframes cq-pulse {
+    from {
+        transform: scale(0.8);
+        opacity: 0.9;
+    }
+
+    to {
+        transform: scale(2.2);
+        opacity: 0;
+    }
+}
+
+@media (min-width: 900px) {
+    .cq-shell {
+        grid-template-columns: 1.1fr 1fr;
+    }
+
+    .cq-brand {
+        position: relative;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        gap: 18px;
+        padding: 56px;
+        background: linear-gradient(160deg, #112024 0%, #0c1a1e 75%);
+        border-right: 1px solid var(--c-line);
+    }
+
+    .cq-brand> :not(.cq-art) {
+        position: relative;
+        z-index: 1;
+    }
+
+    .cq-compact {
+        display: none;
+    }
+
+    .cq-main {
+        max-width: 540px;
+        padding: 48px;
+    }
+
+    .cq-card {
+        padding: 34px 32px 28px;
+    }
+}
+
+@media (max-height: 640px) and (max-width: 899px) {
+    .cq-compact {
+        margin-bottom: 12px;
+    }
+
+    .cq-card {
+        padding-top: 20px;
+    }
+}

@@ -9,7 +9,7 @@ export function fmtDuration(s) {
 export const fmtDistance = (m) => (m == null ? '–' : m < 1000 ? `${Math.round(m)} m` : `${(m / 1000).toFixed(1)} km`);
 export const kmh = (ms) => (ms == null ? null : Math.round(ms * 3.6));
 
-const COLORS = ['#2563eb', '#db2777', '#059669', '#d97706', '#7c3aed', '#0891b2', '#dc2626', '#4d7c0f'];
+const COLORS = ['#3b7ddd', '#c94a8c', '#8265d9', '#1f8fb0', '#8f7048', '#5563c9', '#a552b8', '#557572'];
 export const colorFor = (id) => COLORS[Math.abs(Number(id) || 0) % COLORS.length];
 
 /** Feed text for the alerts list: { text, level: 'warn' | 'ok' | 'info' | 'muted' } or null. */

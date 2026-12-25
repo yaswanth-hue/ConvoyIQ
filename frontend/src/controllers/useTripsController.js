@@ -1,39 +1,29 @@
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { tripApi } from '../models/tripApi.js';
+import { codeOk, normalizeCode } from '../utils/validate.js';
 
-/** State + actions for the "my trips" page. */
+/** State + actions for the trips home page: my trips and joining with a code. */
 export function useTripsController() {
   const nav = useNavigate();
   const [trips, setTrips] = useState(null);
-  const [name, setName] = useState('');
-  const [dest, setDest] = useState(null);
-  const [code, setCode] = useState('');
+  const [code, setCodeRaw] = useState('');
   const [err, setErr] = useState('');
+  const [joinErr, setJoinErr] = useState('');
   const [busy, setBusy] = useState(false);
 
-  useEffect(() => { tripApi.list().then(setTrips).catch((e) => setErr(e.message)); }, []);
+  const load = () => { setErr(''); tripApi.list().then(setTrips).catch((e) => { setTrips([]); setErr(e.message); }); };
+  useEffect(load, []);
 
-  const create = async (e) => {
-    e.preventDefault();
-    setBusy(true);
-    setErr('');
-    try {
-      const destination = dest ? { lat: dest.lat, lng: dest.lng, name: dest.short } : undefined;
-      const t = await tripApi.create(name, destination);
-      nav(`/trip/${t.id}`);
-    } catch (ex) { setErr(ex.message); setBusy(false); }
-  };
+  const setCode = (v) => { setCodeRaw(normalizeCode(v)); setJoinErr(''); };
 
   const join = async (e) => {
-    e.preventDefault();
-    setBusy(true);
-    setErr('');
-    try {
-      const t = await tripApi.join(code);
-      nav(`/trip/${t.id}`);
-    } catch (ex) { setErr(ex.message); setBusy(false); }
+    e?.preventDefault();
+    if (!codeOk(code)) { setJoinErr('Enter the 6-character code'); return; }
+    setBusy(true); setJoinErr('');
+    try { const t = await tripApi.join(code); nav(`/trip/${t.id}`, { viewTransition: true }); }
+    catch (ex) { setJoinErr(ex.message || 'Could not join that trip'); setBusy(false); }
   };
 
-  return { trips, name, setName, dest, setDest, code, setCode, err, busy, create, join };
+  return { trips, code, setCode, err, joinErr, busy, join, reload: load };
 }

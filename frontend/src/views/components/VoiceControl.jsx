@@ -30,7 +30,7 @@ export default function VoiceControl({ onCommand }) {
 
   return (
     <div className="voice">
-      <button className={listening ? 'primary pulse' : ''} onClick={start}>{listening ? '● Listening…' : '🎤 Voice command'}</button>
+      <button className={listening ? 'primary pulse' : ''} onClick={start}>{listening ? '● Listening…' : '🎤 Voice'}</button>
       {heard && <span className="muted small">heard: “{heard}”</span>}
     </div>
   );

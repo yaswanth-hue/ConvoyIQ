@@ -21,5 +21,7 @@ export const env = {
     user: process.env.DB_USER || 'root',
     password: process.env.DB_PASSWORD || '',
     name: process.env.DB_NAME || 'convoyiq',
+    // MySQL 8 'caching_sha2_password' without TLS needs this on first login. Local development only: leave it off on a real server and use DB_SSL=true.
+    allowPublicKeyRetrieval: process.env.DB_ALLOW_PUBLIC_KEY === 'true',
   },
 };

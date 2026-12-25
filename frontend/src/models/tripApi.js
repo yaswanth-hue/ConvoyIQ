@@ -8,5 +8,6 @@ export const tripApi = {
   setStatus: (id, status) => api(`/trips/${id}/status`, { method: 'PATCH', body: { status } }),
   setDestination: (id, lat, lng, name) => api(`/trips/${id}/destination`, { method: 'PUT', body: { lat, lng, name } }),
   addStop: (id, stop) => api(`/trips/${id}/stops`, { method: 'POST', body: stop }),
+  preview: (body) => api('/route/preview', { method: 'POST', body }), // route before any trip exists
   deleteStop: (id, stopId) => api(`/trips/${id}/stops/${stopId}`, { method: 'DELETE' }),
 };
