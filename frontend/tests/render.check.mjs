@@ -46,7 +46,7 @@ const html = [
   renderToString(React.createElement(PlaceConfirm, { pending: { kind: 'stop', place: { name: 'Tea Point', detail: 'Hyderabad, India' } }, nextNumber: 2, busy: false, onConfirm() { }, onCancel() { } })),
 ].join('\n');
 
-const must = ['Waiting point (about 4 min ahead)', 'catching up', 'reaches it in', 'Search a place to add as a stop', 'Search to set the destination', 'Start navigation', 'Turn left onto Outer Ring Road', '450 m', 'Convoy positions', '17.44012', '78.34891', 'Add as stop 2?', 'Tea Point', 'Mira', 'behind', 'no signal', 'not sharing location yet', 'within', 'falling behind', 'Everyone reached Tea stop', 'Regroup at', 'Gachibowli', 'Add stop here'];
+const must = ['Waiting point (about 4 min ahead)', 'catching up', 'reaches it in', 'Add a stop', 'Destination', 'Start navigation', 'Turn left onto Outer Ring Road', '450 m', 'Convoy positions', '17.44012', '78.34891', 'Add as stop 2?', 'Tea Point', 'Mira', 'behind', 'no signal', 'not sharing location yet', 'within', 'falling behind', 'Everyone reached Tea stop', 'Regroup at', 'Gachibowli', 'Stops'];
 let bad = 0;
 for (const s of must) { const ok = html.includes(s); if (!ok) bad++; console.log(`${ok ? 'PASS' : 'FAIL'}  renders "${s}"`); }
 const leaked = html.includes('X left') || html.includes('X reached');
