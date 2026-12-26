@@ -84,3 +84,17 @@ CREATE TABLE IF NOT EXISTS eta_log (
   INDEX idx_eta_trip (trip_id, user_id, predicted_at),
   FOREIGN KEY (trip_id) REFERENCES trips(id) ON DELETE CASCADE
 ) ENGINE=InnoDB;
+
+-- Trip chat: text messages and short voice notes (audio is a data URL).
+CREATE TABLE IF NOT EXISTS messages (
+  id         BIGINT AUTO_INCREMENT PRIMARY KEY,
+  trip_id    INT NOT NULL,
+  user_id    INT NOT NULL,
+  text       VARCHAR(500) NULL,
+  audio      MEDIUMTEXT NULL,
+  duration_s INT NULL,
+  ts         BIGINT NOT NULL,
+  INDEX idx_messages_trip (trip_id, id),
+  FOREIGN KEY (trip_id) REFERENCES trips(id) ON DELETE CASCADE,
+  FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+) ENGINE=InnoDB;

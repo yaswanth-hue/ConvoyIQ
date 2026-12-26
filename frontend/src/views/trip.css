@@ -398,3 +398,102 @@
         bottom: 40px;
     }
 }
+
+.cq-tp .plan ol,
+.cq-tp .chat ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 8px;
+}
+
+.cq-tp .plan li,
+.cq-tp .dest {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.cq-tp .plan li>span,
+.cq-tp .dest>span {
+    flex: 1;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.cq-tp .plan li button {
+    width: 44px;
+    padding: 0;
+}
+
+.cq-tp .chat {
+    display: grid;
+    gap: 8px;
+}
+
+.cq-tp .msg {
+    display: grid;
+    justify-self: start;
+    max-width: 85%;
+    padding: 8px 12px;
+    border-radius: var(--r-lg);
+    background: var(--c-surface);
+    overflow-wrap: anywhere;
+}
+
+.cq-tp .msg.mine {
+    justify-self: end;
+    background: var(--c-raised);
+}
+
+.cq-tp .msg audio {
+    width: 220px;
+    max-width: 100%;
+}
+
+.cq-tp .update {
+    justify-self: center;
+    text-align: center;
+    font-size: 13px;
+    color: var(--c-muted);
+}
+
+.cq-tp .composer {
+    position: sticky;
+    bottom: calc(-16px - env(safe-area-inset-bottom, 0px));
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    padding: 8px 0;
+    background: var(--c-night);
+}
+
+.cq-tp .composer input {
+    flex: 1;
+    min-width: 0;
+    width: auto;
+}
+
+.cq-tp .composer .error {
+    flex-basis: 100%;
+}
+
+.cq-tp .confirm-trip {
+    width: min(340px, calc(100vw - 32px));
+    background: var(--c-surface);
+    color: var(--c-text);
+    border: 1px solid var(--c-line);
+    border-radius: var(--r-lg);
+    padding: 20px;
+}
+
+.cq-tp .confirm-trip::backdrop {
+    background: #000a;
+}
+
+.cq-tp .confirm-trip .btn-row {
+    display: flex;
+    gap: 8px;
+    justify-content: flex-end;
+}

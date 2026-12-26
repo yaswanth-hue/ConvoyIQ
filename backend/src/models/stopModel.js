@@ -14,6 +14,11 @@ export const stopModel = {
       [tripId, name, lat, lng, radiusM, nextSeq]);
     return { id: r.insertId, name, lat, lng, radius_m: radiusM, seq: nextSeq };
   },
+  async reorder(tripId, ids) {
+    for (const [i, id] of ids.entries()) {
+      await pool.query('UPDATE stops SET seq = ? WHERE id = ? AND trip_id = ?', [i + 1, id, tripId]);
+    }
+  },
   async remove(tripId, stopId) {
     const [r] = await pool.query('DELETE FROM stops WHERE id = ? AND trip_id = ?', [stopId, tripId]);
     return r.affectedRows > 0;

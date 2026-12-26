@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { tripApi } from '../models/tripApi.js';
 import { connectSocket } from '../models/socketClient.js';
 
 /** Connects to a trip room and exposes live state. */
@@ -13,6 +14,9 @@ export function useTripSocket(tripId, { onEvent, onPlan, onRally } = {}) {
   const [regroups, setRegroups] = useState({});   // userId -> regroup suggestion
   const [primary, setPrimary] = useState('window');
   const [rally, setRally] = useState(null);       // where the group is meeting: { target, laggards, leaderName, leaderEtaS, coordinates }
+
+  const [messages, setMessages] = useState([]);
+  const addMessages = (list) => setMessages((prev) => [...new Map([...prev, ...list].map((m) => [m.id, m])).values()].sort((a, b) => a.id - b.id));
 
   const sock = useRef(null);
   const primaryRef = useRef('window');
@@ -30,6 +34,7 @@ export function useTripSocket(tripId, { onEvent, onPlan, onRally } = {}) {
         setState(ack.state);
         setJoined(true);
         setError(null);
+        tripApi.messages(tripId).then(addMessages).catch(() => { }); // also fills the gap after a reconnect
       } else {
         setError(ack?.error || 'Could not join the trip');
       }
@@ -44,6 +49,7 @@ export function useTripSocket(tripId, { onEvent, onPlan, onRally } = {}) {
     s.on('regroup:suggestion', (r) => setRegroups((prev) => ({ ...prev, [r.userId]: r })));
     s.on('regroup:rally', (r) => { setRally(r); cbs.current.onRally?.(r); });
     s.on('regroup:clear', () => setRally(null));
+    s.on('chat:new', (m) => addMessages([m]));
     s.on('trip:plan', (p) => cbs.current.onPlan?.(p));
     s.on('convoy:event', (e) => {
       setEvents((prev) => [e, ...prev].slice(0, 60));
@@ -70,5 +76,5 @@ export function useTripSocket(tripId, { onEvent, onPlan, onRally } = {}) {
     [tripId],
   );
 
-  return { connected, joined, error, state, live, events, myRoute, regroups, rally, primary, emitLocation, requestRegroup };
+  return { messages, connected, joined, error, state, live, events, myRoute, regroups, rally, primary, emitLocation, requestRegroup };
 }

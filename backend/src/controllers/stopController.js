@@ -15,6 +15,18 @@ export const stopController = {
     return res.status(201).json(stopView(stop));
   },
 
+  /** Body: {ids} - every stop id of the trip, in the new order. */
+  async reorder(req, res) {
+    const ids = req.body?.ids;
+    const current = (await stopModel.list(req.tripId)).map((s) => s.id);
+    if (!Array.isArray(ids) || ids.length !== current.length || !current.every((id) => ids.includes(id))) {
+      return res.status(400).json({ error: 'The stop list has changed, try again' });
+    }
+    await stopModel.reorder(req.tripId, ids);
+    await syncTrip(req.tripId);
+    return res.json({ ok: true });
+  },
+
   async remove(req, res) {
     const removed = await stopModel.remove(req.tripId, Number(req.params.stopId));
     if (!removed) return res.status(404).json({ error: 'Stop not found' });

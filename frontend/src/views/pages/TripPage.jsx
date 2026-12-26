@@ -3,13 +3,14 @@ import { Link, useParams } from 'react-router-dom';
 import { useTripController } from '../../controllers/useTripController.js';
 import MapView from '../components/MapView.jsx';
 import MemberList from '../components/MemberList.jsx';
-import Alerts, { RegroupBanners } from '../components/Alerts.jsx';
+import { RegroupBanners } from '../components/Alerts.jsx';
+import Chat from '../components/Chat.jsx';
+import { tripApi } from '../../models/tripApi.js';
 import StopsPanel from '../components/StopsPanel.jsx';
 import NavOverlay from '../components/NavOverlay.jsx';
 import PlaceConfirm from '../components/PlaceConfirm.jsx';
-import VoiceControl from '../components/VoiceControl.jsx';
 
-const TABS = [['convoy', 'Convoy'], ['plan', 'Plan'], ['alerts', 'Alerts']];
+const TABS = [['convoy', 'Convoy'], ['plan', 'Plan'], ['chat', 'Chat']];
 
 export default function TripPage() {
   const { id } = useParams();
@@ -19,6 +20,9 @@ export default function TripPage() {
   const [snap, setSnap] = useState(0); // phone sheet: 0 peek, 1 half, 2 full
   const [wasLive, setWasLive] = useState(false);
   const dragY = useRef(0);
+  const [ask, setAsk] = useState(null); // trip status waiting for confirmation
+  const dialog = useRef(null);
+  useEffect(() => { if (ask) dialog.current?.showModal(); }, [ask]);
 
   useEffect(() => {
     document.documentElement.classList.add('cq-dark');
@@ -76,7 +80,6 @@ export default function TripPage() {
           <button className={c.sharing ? 'stop' : 'primary'} onClick={c.toggleSharing} disabled={!sock.joined}>
             {c.sharing ? 'Stop sharing' : 'Share my location'}
           </button>
-          <VoiceControl onCommand={c.runVoice} />
         </div>
         <div className="tabs" role="tablist">
           {TABS.map(([key, label]) => (
@@ -96,29 +99,41 @@ export default function TripPage() {
               <div><div className="sub">Trip code</div><div className="code">{trip.code}</div></div>
               <button onClick={share}>Invite</button>
             </section>
+            {c.isOwner && (
+              <div className="btn-row">
+                <button disabled={trip.status === 'active'} onClick={() => setAsk('active')}>Start trip</button>
+                <button disabled={trip.status === 'ended'} onClick={() => setAsk('ended')}>End trip</button>
+              </div>
+            )}
             <MemberList state={sock.state} tripMembers={trip.members} selfId={user.id} primary={sock.primary} />
             {c.sharing && <p className="sub">Keep this screen on while driving. Phones pause GPS when the screen locks.</p>}
           </div>
           <div hidden={tab !== 'plan'}>
             <StopsPanel
-              stops={trip.stops} destination={c.destination} isOwner={c.isOwner}
-              mode={c.mode} setMode={c.setMode} stopName={c.stopName} setStopName={c.setStopName}
-              canAddHere={c.canAddHere} onAddHere={c.addStopHere} onDelete={c.deleteStop}
-              onPick={c.pickPlace} onClearDestination={c.clearDestination} bias={c.searchBias}
+              stops={trip.stops} destination={c.destination} isOwner={c.isOwner} bias={c.searchBias}
+              onPick={c.pickPlace} onDelete={c.deleteStop}
+              onReorder={(ids) => tripApi.reorderStops(trip.id, ids).catch((e) => c.setNotice(e.message))}
             />
-            {c.isOwner && (
-              <div className="btn-row">
-                <button disabled={trip.status === 'active'} onClick={() => c.setStatus('active')}>Start trip</button>
-                <button disabled={trip.status === 'ended'} onClick={() => c.setStatus('ended')}>End trip</button>
-              </div>
-            )}
           </div>
-          <div hidden={tab !== 'alerts'}>
+          <div hidden={tab !== 'chat'}>
             <button onClick={c.toggleSpeak} disabled={!c.canSpeak}>{c.speakOn ? '🔊 Spoken alerts on' : '🔇 Spoken alerts off'}</button>
-            <Alerts events={sock.events} primary={sock.primary} />
+            <Chat tripId={trip.id} selfId={user.id} messages={sock.messages} events={sock.events} primary={sock.primary} visible={tab === 'chat' && snap > 0} />
           </div>
         </div>
       </aside>
+
+      {ask && (
+        <dialog ref={dialog} className="confirm-trip" aria-labelledby="ask-title" onClose={() => setAsk(null)}>
+          <h3 id="ask-title">{ask === 'active' ? 'Start this trip?' : 'End this trip?'}</h3>
+          <p>{ask === 'active' ? `${trip.name} will be marked as started for everyone.` : `${trip.name} will be marked as ended for everyone.`}</p>
+          <div className="btn-row">
+            <button onClick={() => dialog.current.close()}>Cancel</button>
+            <button className={ask === 'active' ? 'primary' : 'danger'} onClick={() => { c.setStatus(ask); dialog.current.close(); }}>
+              {ask === 'active' ? 'Start trip' : 'End trip'}
+            </button>
+          </div>
+        </dialog>
+      )}
     </div>
   );
 }

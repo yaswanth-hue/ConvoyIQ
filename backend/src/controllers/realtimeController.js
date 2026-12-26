@@ -110,6 +110,8 @@ function loadRoom(tripId) {
   return p;
 }
 
+export const sendToTrip = (tripId, event, payload) => io?.to(roomName(tripId)).emit(event, payload);
+
 /** Re-read destination + stops from the DB, recompute ETAs, tell connected clients. */
 export async function syncTrip(tripId) {
   try {
